@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAABS Video Vault — McCoidco Apps</title>
+  <meta name="description" content="Save, organize, and quickly find YouTube videos, with folders, tags, notes, and timestamps. For iPhone, iPad, Mac, and Chrome." />
+  <meta property="og:title" content="LAABS Video Vault" />
+  <meta property="og:description" content="Save, organize, and quickly find YouTube videos, with folders, tags, notes, and timestamps." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f1117" />
+  <link rel="icon" type="image/png" href="../assets/images/video-vault-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+
+  <style>
+    .vv-hero { display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: center; }
+    .vv-hero__icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+    .vv-status { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pill { font-size: 0.72rem; font-weight: 500; padding: 0.25rem 0.7rem; border-radius: var(--radius-full);
+      background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.08); }
+    .pill--beta { background: rgba(251,191,36,0.12); color: #fbbf24; border-color: rgba(251,191,36,0.2); }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .feature h3 { font-size: 1rem; margin-bottom: 0.35rem; letter-spacing: -0.01em; }
+    .feature p { font-size: 0.9rem; color: var(--text-muted); }
+
+    .platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .platform__kind { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
+    .platform h3 { font-size: 1.1rem; margin-bottom: 0.35rem; }
+    .platform p { font-size: 0.9rem; color: var(--text-muted); }
+
+    .extension { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+    .extension img { width: 260px; border-radius: 14px; border: 1px solid var(--border-hover); box-shadow: 0 16px 48px rgba(0,0,0,0.45); }
+    .extension ul { color: var(--text-muted); font-size: 0.92rem; padding-left: 1.1rem; margin-top: 0.75rem; }
+    .extension li { margin-bottom: 0.35rem; }
+    .extension h2, .privacy-note h2 { font-size: 1.35rem; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
+    .extension p, .privacy-note p { color: var(--text-muted); }
+    kbd { font-family: inherit; font-size: 0.8em; padding: 0.05rem 0.4rem; border-radius: 6px; border: 1px solid var(--border-hover); background: rgba(255,255,255,0.05); color: var(--text); }
+
+    .privacy-note { margin-bottom: 3rem; }
+
+    @media (max-width: 640px) {
+      .vv-hero { grid-template-columns: 1fr; }
+      .vv-hero__icon { width: 88px; height: 88px; border-radius: 20px; }
+      .extension { grid-template-columns: 1fr; }
+      .extension img { width: 220px; margin-inline: auto; }
+      .site-nav__links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="container">
+    <div class="site-nav__inner">
+      <a href="../index.html" class="site-nav__brand" aria-label="McCoidco Apps home">
+        <img src="../assets/images/mccoidco-logo.png" alt="" class="site-nav__logo" />
+        <span class="site-nav__name">McCoidco<span> Apps</span></span>
+      </a>
+      <div class="site-nav__links">
+        <a href="#features">Features</a>
+        <a href="#extension">Chrome extension</a>
+        <a href="../privacy.html#video-vault">Privacy</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="container vv-hero">
+    <img src="../assets/images/video-vault-icon.png" alt="LAABS Video Vault app icon" class="vv-hero__icon" width="112" height="112" />
+    <div>
+      <span class="eyebrow">iPhone · iPad · Mac · Chrome</span>
+      <h1>LAABS Video Vault</h1>
+      <p class="lede">Save, organize, and quickly find YouTube videos, with folders, tags, notes, and timestamps. Your library syncs across your iPhone, iPad, Mac, and browser.</p>
+      <div class="vv-status">
+        <span class="pill pill--beta">Private beta</span>
+        <span class="pill">By invitation</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="features">
+    <div class="container">
+      <p class="section-label">What it does</p>
+      <div class="features">
+        <div class="card feature">
+          <h3>Capture from anywhere</h3>
+          <p>Share from the YouTube app, paste a link, or save from Chrome. Duplicates are caught, and the title, channel, and chapters fill in automatically.</p>
+        </div>
+        <div class="card feature">
+          <h3>Folders and tags</h3>
+          <p>Nest folders up to three levels deep, and add as many tags as you like. New videos land in the Inbox until you file them.</p>
+        </div>
+        <div class="card feature">
+          <h3>Timestamps</h3>
+          <p>Mark the moments that matter, with a short description. Chapters from the video are imported too. Tap one to jump straight there.</p>
+        </div>
+        <div class="card feature">
+          <h3>Find it fast</h3>
+          <p>Search titles, channels, descriptions, tags, notes, and timestamp descriptions. Narrow by tags, or show or hide Shorts.</p>
+        </div>
+        <div class="card feature">
+          <h3>Watch in the app</h3>
+          <p>Videos play inside Video Vault. If an owner blocks embedding, one tap opens it in YouTube instead.</p>
+        </div>
+        <div class="card feature">
+          <h3>Just Added</h3>
+          <p>Everything you captured in the last 12 hours, whichever folder it went into, so nothing you saved on the go gets lost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <p class="section-label">Where it runs</p>
+      <div class="platforms">
+        <div class="card platform">
+          <p class="platform__kind">iOS · iPadOS</p>
+          <h3>iPhone &amp; iPad</h3>
+          <p>A share-sheet extension saves from any app without leaving it, with a folder and a note.</p>
+        </div>
+        <div class="card platform">
+          <p class="platform__kind">macOS</p>
+          <h3>Mac</h3>
+          <p>A three-pane library built for the keyboard, with a <kbd>⌘K</kbd> command palette, multi-select, and drag-and-drop filing.</p>
+        </div>
+        <div class="card platform">
+          <p class="platform__kind">Browser</p>
+          <h3>Chrome extension</h3>
+          <p>Save the video you're watching in one click. Works in Chrome, Edge, Brave, and Arc.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="extension">
+    <div class="container">
+      <div class="card extension">
+        <div>
+          <p class="section-label" style="margin-bottom:0.75rem;">Chrome extension</p>
+          <h2>Save while you watch</h2>
+          <p>Click the toolbar button or press <kbd>⌥</kbd><kbd>⇧</kbd><kbd>V</kbd> on a YouTube video.</p>
+          <ul>
+            <li>Pick a folder and add a note before saving.</li>
+            <li>Add a timestamp at the moment you're watching, with an optional description.</li>
+            <li>Right-click any YouTube link and choose <strong>Save to Vault</strong>.</li>
+            <li>A ✓ on the toolbar icon tells you a video is already in your vault.</li>
+          </ul>
+        </div>
+        <img src="assets/extension-popup.png" alt="The Video Vault popup in Chrome, with folder, note, and timestamp fields" width="260" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="privacy-note">
+        <p class="section-label">Privacy</p>
+        <h2>Your library, nobody else's</h2>
+        <p>Video Vault stores your account and library so it can sync between your devices. No ads, no tracking, and your data is never sold. <a href="../privacy.html#video-vault">Read exactly what's stored →</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 McCoidco Apps · <a href="../index.html">All apps</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="mailto:mccoidcoapps@gmail.com">Contact</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

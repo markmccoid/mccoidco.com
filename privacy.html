@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — McCoidco Apps</title>
+  <meta name="description" content="Privacy Policy for all McCoidco Apps, including LAABS Audio and LAABS Video Vault (iPhone, iPad, Mac, and Chrome extension)." />
+  <meta name="theme-color" content="#0f1117" />
+  <link rel="icon" type="image/png" href="assets/images/mccoidco-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="container">
+    <div class="site-nav__inner">
+      <a href="index.html" class="site-nav__brand" aria-label="McCoidco Apps home">
+        <img src="assets/images/mccoidco-logo.png" alt="" class="site-nav__logo" />
+        <span class="site-nav__name">McCoidco<span> Apps</span></span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="container">
+    <span class="eyebrow">Last updated November 2026</span>
+    <h1>Privacy Policy</h1>
+    <p class="lede">This policy covers every McCoidco Apps product. The promises below apply to all of them. Each app then has its own section that says exactly what it handles, because they work differently.</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#all-apps">All apps</a>
+      <a href="#laabs-audio">LAABS Audio</a>
+      <a href="#video-vault">LAABS Video Vault</a>
+      <a href="#your-choices">Your choices</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <article class="prose">
+
+    <h2 id="all-apps">For all our apps</h2>
+    <ul>
+      <li><strong>No ads, no tracking.</strong> We don't include advertising SDKs, third-party analytics, or behavior trackers in any app.</li>
+      <li><strong>We never sell or share your data</strong> for advertising or marketing, and we don't use it for anything other than running the app you're using.</li>
+      <li><strong>We collect only what an app needs to work.</strong> If an app doesn't need a server, it doesn't use one.</li>
+      <li><strong>Crash reports</strong> come only through Apple's standard, opt-in crash reporting, if you've turned it on.</li>
+      <li><strong>Not for children.</strong> Our apps aren't directed at children under 13, and we don't knowingly collect their information.</li>
+    </ul>
+
+    <h2 id="laabs-audio">LAABS Audio</h2>
+    <p>LAABS Audio collects <strong>no personal data</strong>. It has no servers of its own.</p>
+    <ul>
+      <li>It connects directly from your iPhone to the Audiobookshelf server you choose, with no proxies or relays in between.</li>
+      <li>Your server address, username, and sign-in tokens are stored only on your device. So are your downloads, bookmarks, clips, bookshelves, and ambient audio.</li>
+      <li>Clip transcription uses Apple's on-device speech recognition. No audio or transcripts leave your iPhone.</li>
+    </ul>
+    <p>The <a href="laabs/privacy.html">LAABS Audio privacy page</a> has the full details.</p>
+
+    <h2 id="video-vault">LAABS Video Vault</h2>
+    <p>Video Vault (iPhone, iPad, Mac, and the Chrome extension) syncs your library between devices, so unlike LAABS Audio it <strong>stores your data on a server</strong>. Here's exactly what that means.</p>
+
+    <h3>What we store</h3>
+    <ul>
+      <li><strong>Your account:</strong> your email address and password. The password is stored only as a secure hash, never in readable form.</li>
+      <li><strong>Your library:</strong> the YouTube videos you save (video ID, title, channel, description, duration, thumbnail, and chapters), plus the folders, tags, notes, and timestamps you create.</li>
+      <li><strong>Sign-in tokens</strong> that keep you signed in on each device.</li>
+    </ul>
+    <p>We don't store your YouTube viewing history, your YouTube account, or anything about videos you haven't saved.</p>
+
+    <h3>Where it's stored</h3>
+    <p>Your account and library are stored with <a href="https://www.convex.dev" target="_blank" rel="noopener">Convex</a>, our database and hosting provider, which processes it only to run the service. Data is encrypted in transit. Only you can see your library; it isn't shared with other users.</p>
+
+    <h3>YouTube API Services</h3>
+    <p>Video Vault uses <strong>YouTube API Services</strong> to look up details about the videos you save, and plays videos with YouTube's embedded player. By using Video Vault you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>. When a video plays, or its details are looked up, YouTube and Google may process information under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Our servers send YouTube only the IDs of videos you save, never your account details. You can revoke Video Vault's access to your data at any time by deleting your library or account (see <a href="#your-choices">Your choices</a>); Video Vault never connects to your Google account.</p>
+
+    <h3>iPhone and iPad share extension</h3>
+    <p>The share-sheet extension saves the link you share, with the folder and note you choose. It keeps a sign-in token in your device's secure Keychain so it can save without opening the app. Saves that can't be sent right away wait on your device until the app next opens.</p>
+
+    <h3>Chrome extension</h3>
+    <ul>
+      <li><strong>When you open it</strong> (toolbar button, keyboard shortcut, or "Save to Vault"), it reads the current tab's address and, on YouTube, the player's current time to fill in a timestamp. Nothing is saved until you click Save.</li>
+      <li><strong>The ✓ badge:</strong> on YouTube watch and Shorts pages in your active tab, it checks the video's ID against your own library to show whether you've saved it. Only the video ID is sent. Results are cached in your browser until it closes.</li>
+      <li><strong>Video titles</strong> for right-clicked links come from YouTube's public oEmbed service.</li>
+      <li>It stores your sign-in token in the browser's extension storage. It only has access to youtube.com, and it doesn't record or send your browsing history.</li>
+    </ul>
+
+    <h3>How long we keep it</h3>
+    <p>Your library is kept until you delete it. Videos you move to the Trash stay there until you restore them or delete them forever, which also removes their notes, timestamps, and cached thumbnail.</p>
+
+    <h2 id="your-choices">Your choices</h2>
+    <ul>
+      <li><strong>Delete videos</strong> at any time from inside Video Vault.</li>
+      <li><strong>Sign out</strong> on any device to remove its sign-in token.</li>
+      <li><strong>Delete your account:</strong> email us from the address on your account, and we'll permanently delete your account and everything in your library within 30 days.</li>
+      <li><strong>Get a copy</strong> of your data by emailing us the same way.</li>
+    </ul>
+
+    <h2 id="changes">Changes to this policy</h2>
+    <p>If we change how an app handles your data, we'll update this page and the date at the top before the change takes effect.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>Questions about privacy or any of our apps: <a href="mailto:mccoidcoapps@gmail.com">mccoidcoapps@gmail.com</a></p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 McCoidco Apps · <a href="index.html">All apps</a> · <a href="mailto:mccoidcoapps@gmail.com">Contact</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

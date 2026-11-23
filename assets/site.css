@@ -1,0 +1,67 @@
+/* Shared styles for McCoidco Apps pages outside the LAABS Audio subsite
+   (Video Vault, Privacy Policy). Tokens match the home page (index.html). */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+:root {
+  --bg: #0f1117;
+  --bg-card: #161b27;
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(255,255,255,0.15);
+  --text: #e8eaf0;
+  --text-muted: #7b82a0;
+  --text-subtle: #4a5068;
+  --accent: #3b82f6;
+  --accent-2: #06b6d4;
+  --vault: #c0392b;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+}
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { display: block; max-width: 100%; }
+.container { max-width: 900px; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 2.5rem); }
+
+/* Nav */
+.site-nav { padding: 0.875rem 0; border-bottom: 1px solid var(--border); }
+.site-nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.site-nav__brand { display: flex; align-items: center; gap: 0.625rem; color: var(--text); }
+.site-nav__brand:hover { text-decoration: none; }
+.site-nav__logo { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
+.site-nav__name { font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; }
+.site-nav__name span { color: var(--text-muted); font-weight: 400; }
+.site-nav__links { display: flex; gap: 1.25rem; font-size: 0.85rem; }
+.site-nav__links a { color: var(--text-muted); }
+.site-nav__links a:hover { color: var(--text); text-decoration: none; }
+
+/* Page header */
+.page-head { padding-block: clamp(3rem, 8vw, 5rem) 2rem; }
+.eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.25rem; padding: 0.35rem 0.875rem; border: 1px solid rgba(59,130,246,0.3);
+  border-radius: var(--radius-full); background: rgba(59,130,246,0.08); }
+h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.25rem, 6vw, 3.75rem); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 1rem; }
+.lede { font-size: clamp(1rem, 2vw, 1.15rem); color: var(--text-muted); max-width: 56ch; line-height: 1.7; }
+
+/* Sections */
+section { padding-block: 2rem; }
+.section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-subtle); margin-bottom: 1.25rem; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; }
+
+/* Prose (privacy policy) */
+.prose { max-width: 70ch; padding-bottom: 4rem; }
+.prose h2 { font-size: 1.35rem; letter-spacing: -0.01em; margin: 2.5rem 0 0.75rem; scroll-margin-top: 1.5rem; }
+.prose h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+.prose p, .prose ul { color: #c9cde0; margin-bottom: 0.9rem; }
+.prose ul { padding-left: 1.25rem; }
+.prose li { margin-bottom: 0.4rem; }
+.prose strong { color: var(--text); }
+.toc { margin: 1.5rem 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.toc a { font-size: 0.8rem; padding: 0.3rem 0.8rem; border-radius: var(--radius-full); border: 1px solid var(--border-hover); color: var(--text-muted); }
+.toc a:hover { color: var(--text); text-decoration: none; }
+
+/* Footer */
+.site-footer { padding-block: 2.5rem; border-top: 1px solid var(--border); text-align: center; }
+.site-footer p { font-size: 0.8rem; color: var(--text-subtle); }
+.site-footer a { color: var(--text-muted); }
+.site-footer a:hover { color: var(--text); }
