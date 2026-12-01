@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Ape Movies — McCoidco Apps</title>
+  <meta name="description" content="An easy way to find, rate, and organize the movies you want to watch and the ones you've seen. Rate, tag, mark watched, favorite, then filter and sort your list exactly how you like." />
+  <meta property="og:title" content="Little Ape Movies" />
+  <meta property="og:description" content="Find, rate, tag, and organize the movies you want to watch and the ones you've seen." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f1117" />
+  <link rel="icon" type="image/png" href="../assets/images/little-ape-movies-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+
+  <style>
+    :root { --ape: #8b5cf6; --ape-soft: rgba(139,92,246,0.12); --ape-line: rgba(139,92,246,0.35); }
+
+    .lam-hero { display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: center; }
+    .lam-hero__icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+    .lam-hero .eyebrow { color: #a78bfa; border-color: var(--ape-line); background: var(--ape-soft); }
+    .pills { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pill { font-size: 0.72rem; font-weight: 500; padding: 0.25rem 0.7rem; border-radius: var(--radius-full);
+      background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.08); }
+
+    /* Phone screenshots */
+    .shot { width: 100%; max-width: 280px; border-radius: 28px; border: 1px solid var(--border-hover);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.5); background: #1b1830; }
+    .shot-caption { font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 0.75rem; }
+    figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+
+    .hero-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: start; margin-top: 1rem; }
+    .hero-shots figure:nth-child(2) { margin-top: 2rem; }
+
+    /* Section heading */
+    .sec-head h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .sec-head p { color: var(--text-muted); max-width: 60ch; }
+    .sec-head { margin-bottom: 1.75rem; }
+
+    /* Spotlight: filter & sort */
+    .spotlight { border: 1px solid var(--ape-line); background:
+      radial-gradient(ellipse 70% 60% at 85% 0%, rgba(139,92,246,0.14) 0%, transparent 60%), var(--bg-card);
+      border-radius: var(--radius-lg); padding: clamp(1.25rem, 4vw, 2.25rem); }
+    .spotlight .section-label { color: #a78bfa; }
+    .spot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+
+    .sort-steps { list-style: none; counter-reset: s; display: grid; gap: 0.9rem; margin-top: 1.75rem; }
+    .sort-steps li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; gap: 0.85rem; align-items: start; }
+    .sort-steps li::before { content: counter(s); width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+      font-size: 0.85rem; font-weight: 700; background: var(--ape); color: #fff; }
+    .sort-steps h3 { font-size: 0.98rem; margin-bottom: 0.15rem; }
+    .sort-steps p { font-size: 0.9rem; color: var(--text-muted); }
+
+    .filter-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.75rem; }
+    .filter-list h3 { font-size: 0.98rem; margin-bottom: 0.25rem; }
+    .filter-list p { font-size: 0.88rem; color: var(--text-muted); }
+    .chip { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0.05rem 0.5rem; border-radius: var(--radius-full); vertical-align: 1px; }
+    .chip--in { background: rgba(34,197,94,0.18); color: #4ade80; }
+    .chip--out { background: rgba(239,68,68,0.18); color: #f87171; }
+
+    .callout { margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: var(--radius); background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted); }
+    .callout strong { color: var(--text); }
+
+    /* Feature rows */
+    .feature-row { display: grid; grid-template-columns: 1fr 280px; gap: 2.5rem; align-items: center; }
+    .feature-row--flip { grid-template-columns: 280px 1fr; }
+    .feature-row--flip figure { order: -1; }
+    .feature-row h2 { font-size: clamp(1.3rem, 2.6vw, 1.6rem); letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .feature-row p { color: var(--text-muted); }
+    .feature-row ul { color: var(--text-muted); font-size: 0.93rem; padding-left: 1.1rem; margin-top: 0.85rem; }
+    .feature-row li { margin-bottom: 0.4rem; }
+    .feature-row li strong { color: var(--text); font-weight: 600; }
+
+    .closing { text-align: center; padding-bottom: 4rem; }
+    .closing h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.6rem, 4vw, 2.3rem); margin-bottom: 0.5rem; }
+    .closing p { color: var(--text-muted); }
+
+    @media (max-width: 760px) {
+      .spot-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+      .feature-row, .feature-row--flip { grid-template-columns: 1fr; gap: 1.5rem; }
+      .feature-row--flip figure { order: 0; }
+      .feature-row .shot { max-width: 240px; }
+    }
+    @media (max-width: 640px) {
+      .lam-hero { grid-template-columns: 1fr; }
+      .lam-hero__icon { width: 88px; height: 88px; border-radius: 20px; }
+      .hero-shots { grid-template-columns: 1fr 1fr; }
+      .hero-shots figure:nth-child(2) { margin-top: 0; }
+      .hero-shots figure:nth-child(3) { display: none; }
+      .site-nav__links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="container">
+    <div class="site-nav__inner">
+      <a href="../index.html" class="site-nav__brand" aria-label="McCoidco Apps home">
+        <img src="../assets/images/mccoidco-logo.png" alt="" class="site-nav__logo" />
+        <span class="site-nav__name">McCoidco<span> Apps</span></span>
+      </a>
+      <div class="site-nav__links">
+        <a href="#filter-sort">Filter &amp; sort</a>
+        <a href="#organize">Organize</a>
+        <a href="#discover">Discover</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="container">
+    <div class="lam-hero">
+      <img src="../assets/images/little-ape-movies-icon.png" alt="Little Ape Movies app icon" class="lam-hero__icon" width="112" height="112" />
+      <div>
+        <span class="eyebrow">iOS · iPhone</span>
+        <h1>Little Ape Movies</h1>
+        <p class="lede">An easy way to find, rate, and organize the movies you want to watch and the ones you've already seen. Rate them, tag them, mark them watched, pick your favorites, then filter and sort your list exactly the way you want.</p>
+        <div class="pills">
+          <span class="pill">Watchlist</span>
+          <span class="pill">Ratings</span>
+          <span class="pill">Tags</span>
+          <span class="pill">Watched &amp; Favorites</span>
+          <span class="pill">Custom sorting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-shots">
+      <figure>
+        <img class="shot" src="assets/home.jpg" alt="Your movie list as a grid of posters, with the date each was watched" width="280" loading="eager" />
+      </figure>
+      <figure>
+        <img class="shot" src="assets/filter-sort.jpg" alt="The Filter Movies panel with watched, favorites, tag, and genre filters above a sort list" width="280" loading="eager" />
+      </figure>
+      <figure>
+        <img class="shot" src="assets/detail.jpg" alt="A movie's detail page with your rating, tags, watched date, and favorite star" width="280" loading="eager" />
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Filter & sort spotlight -->
+  <section id="filter-sort">
+    <div class="container">
+      <div class="spotlight">
+        <p class="section-label">Filter &amp; sort</p>
+        <div class="sec-head">
+          <h2>Your list, in the order you want</h2>
+          <p>Tap the filter button on your movie list to open one panel that does it all: narrow the list down, then decide exactly how it's ordered.</p>
+        </div>
+
+        <div class="spot-grid">
+          <figure>
+            <img class="shot" src="assets/filter.jpg" alt="Filter Movies panel with the default sort: User Rating, then Title" width="280" loading="lazy" />
+            <figcaption class="shot-caption">Before: rating first, then title</figcaption>
+          </figure>
+          <figure>
+            <img class="shot" src="assets/filter-sort.jpg" alt="Filter Movies panel with Date Added dragged to the top of the sort list, the Family tag included and the Adults tag excluded" width="280" loading="lazy" />
+            <figcaption class="shot-caption">After: newest additions first, Family only, no Adults</figcaption>
+          </figure>
+        </div>
+
+        <ol class="sort-steps" aria-label="How sorting works">
+          <li>
+            <div>
+              <h3>Choose what to sort by</h3>
+              <p>Flip the switch next to User Rating, Title, Release Date, Date Added, or Date Watched to use it. Switched-off fields are greyed out and ignored.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Drag to set the priority</h3>
+              <p>Grab the <strong>☰</strong> handle and drag a row up or down. The top row sorts first, and each row below breaks ties. Put Date Added on top to see what you saved most recently, or User Rating on top to see your best picks.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Flip the direction</h3>
+              <p>Tap the arrow on any row to switch between High to Low and Low to High, or A to Z and Z to A for titles.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Save it as a Quick Sort</h3>
+              <p>Keep the orders you use most, like <em>Newly Added</em> or <em>User Rating / Date Added</em>, and switch between them in one tap from the side menu.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="filter-list">
+          <div>
+            <h3>Watched</h3>
+            <p>Show everything, only movies you've watched, or only the ones still on your list.</p>
+          </div>
+          <div>
+            <h3>Favorites</h3>
+            <p>Show everything, only your favorites, or everything except your favorites.</p>
+          </div>
+          <div>
+            <h3>Tags</h3>
+            <p>Tap a tag to <span class="chip chip--in">include</span> it. Tap again, or long-press, to <span class="chip chip--out">exclude</span> it.</p>
+          </div>
+          <div>
+            <h3>Genres</h3>
+            <p>Pick one or more genres to focus on: comedy night, horror marathon, family movie.</p>
+          </div>
+        </div>
+
+        <div class="callout"><strong>Saved Filters:</strong> save a combination of filters you use often, then pick it from the side menu instead of setting it up again.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick sorts -->
+  <section>
+    <div class="container">
+      <div class="feature-row feature-row--flip">
+        <figure>
+          <img class="shot" src="assets/drawer.jpg" alt="The side menu with Saved Filters and two Quick Sorts: Newly Added, and User Rating / Date Added" width="280" loading="lazy" />
+        </figure>
+        <div>
+          <p class="section-label">Quick Sorts &amp; Saved Filters</p>
+          <h2>One tap to a different view</h2>
+          <p>The side menu keeps your Saved Filters and Quick Sorts close at hand. Switch from "what did I add last week?" to "what are my highest-rated movies?" without opening the filter panel.</p>
+          <ul>
+            <li>Give each one a name, emoji welcome, so it's easy to spot.</li>
+            <li>Reorder them, edit them, or delete the ones you've stopped using.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organize -->
+  <section id="organize">
+    <div class="container">
+      <div class="feature-row">
+        <div>
+          <p class="section-label">Rate, tag, watched, favorite</p>
+          <h2>Everything about a movie, in one place</h2>
+          <p>Open any movie to see its story, length, genres, and outside ratings, then make it yours.</p>
+          <ul>
+            <li><strong>Rate it</strong> from 0 to 10.</li>
+            <li><strong>Tag it</strong> with your own tags, such as Family, Weekend, or For Trip.</li>
+            <li><strong>Mark it watched</strong> and the date is saved, so you know when you saw it.</li>
+            <li><strong>Make it a favorite</strong> with a tap on the star.</li>
+            <li>See where to watch it, trailers, the cast, and recommendations.</li>
+          </ul>
+        </div>
+        <figure>
+          <img class="shot" src="assets/detail.jpg" alt="Movie detail page with a rating of 8, the Adults and Weekend tags selected, a watched date, and the favorite star on" width="280" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="feature-row feature-row--flip">
+        <figure>
+          <img class="shot" src="assets/actionbar.jpg" alt="A poster in the movie grid with its quick-action bar open: rating, watched, and favorite buttons" width="280" loading="lazy" />
+        </figure>
+        <div>
+          <p class="section-label">Right from your list</p>
+          <h2>Quick actions on every poster</h2>
+          <p>Long-press any poster in your list to open its action bar. No need to leave the grid.</p>
+          <ul>
+            <li>Press and slide the rating button to set a score.</li>
+            <li>Mark it watched or favorite it.</li>
+            <li>Add or remove tags.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discover -->
+  <section id="discover">
+    <div class="container">
+      <div class="feature-row">
+        <div>
+          <p class="section-label">Find something to watch</p>
+          <h2>Search and add in a tap</h2>
+          <p>Browse what's in theaters now or search for a title. Movies already on your list are marked with a check, and anything else is one tap on <strong>+</strong> away. You can also look up an actor and see the movies they've been in.</p>
+        </div>
+        <figure>
+          <img class="shot" src="assets/search.jpg" alt="Search screen with a grid of movie posters; saved movies are marked with a check, others have a plus button" width="280" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container closing">
+      <h2>Never lose track of a movie again.</h2>
+      <p>Little Ape Movies for iPhone.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 McCoidco Apps · <a href="../index.html">All apps</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="mailto:mccoidcoapps@gmail.com">Contact</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
