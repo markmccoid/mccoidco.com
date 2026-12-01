@@ -26,6 +26,18 @@
     .pill { font-size: 0.72rem; font-weight: 500; padding: 0.25rem 0.7rem; border-radius: var(--radius-full);
       background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.08); }
 
+    /* App Store buttons */
+    .btn-store { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.95rem;
+      padding: 0.7rem 1.3rem; border-radius: var(--radius-full); background: var(--ape); color: #fff;
+      box-shadow: 0 8px 24px rgba(139,92,246,0.35); transition: background 0.15s ease, transform 0.15s ease; }
+    .btn-store:hover { background: #7c3aed; text-decoration: none; transform: translateY(-1px); }
+    .btn-store svg { width: 18px; height: 18px; fill: currentColor; }
+    .btn-store--sm { font-size: 0.8rem; padding: 0.4rem 0.9rem; box-shadow: none; }
+    .site-nav__links { align-items: center; }
+    .site-nav__links .btn-store, .site-nav__links .btn-store:hover { color: #fff; }
+    .lam-hero__cta { margin-top: 1.5rem; }
+    .closing .btn-store { margin-top: 1.5rem; }
+
     /* Phone screenshots */
     .shot { width: 100%; max-width: 280px; border-radius: 28px; border: 1px solid var(--border-hover);
       box-shadow: 0 18px 50px rgba(0,0,0,0.5); background: #1b1830; }
@@ -108,6 +120,7 @@
         <a href="#filter-sort">Filter &amp; sort</a>
         <a href="#organize">Organize</a>
         <a href="#discover">Discover</a>
+        <a href="https://apps.apple.com/us/app/little-ape-movies/id6717602805" class="btn-store btn-store--sm" aria-label="Download Little Ape Movies on the App Store">Download</a>
       </div>
     </div>
   </div>
@@ -127,6 +140,12 @@
           <span class="pill">Tags</span>
           <span class="pill">Watched &amp; Favorites</span>
           <span class="pill">Custom sorting</span>
+        </div>
+        <div class="lam-hero__cta">
+          <a href="https://apps.apple.com/us/app/little-ape-movies/id6717602805" class="btn-store" id="hero-appstore-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.42-.93-2.44-3.68zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+            Download on the App Store
+          </a>
         </div>
       </div>
     </div>
@@ -302,6 +321,10 @@
     <div class="container closing">
       <h2>Never lose track of a movie again.</h2>
       <p>Little Ape Movies for iPhone.</p>
+      <a href="https://apps.apple.com/us/app/little-ape-movies/id6717602805" class="btn-store" id="closing-appstore-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.42-.93-2.44-3.68zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+        Download on the App Store
+      </a>
     </div>
   </section>
 
